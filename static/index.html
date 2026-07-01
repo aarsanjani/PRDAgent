@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity 2.0 Ingestion & Product Decomposition System</title>
+  <link rel="stylesheet" href="/static/index.css">
+  <!-- Marked Markdown Parser -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Pipeline Navigation -->
+    <aside>
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div class="brand-title">Antigravity 2.0</div>
+      </div>
+      
+      <div class="pipeline-flow" id="pipeline-flow">
+        <!-- Steps will be generated dynamically by JS -->
+      </div>
+      
+      <button class="btn-reset" onclick="resetPipeline()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        Reset Pipeline
+      </button>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main>
+      <header>
+        <div class="header-title" id="header-step-title">Select a step to begin...</div>
+        <div class="action-row">
+          <button class="btn-primary" id="btn-run-agent" onclick="runStepAgent()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Run Agent
+          </button>
+        </div>
+      </header>
+      
+      <div class="workspace-detail-pane">
+        <!-- Left half: Inputs -->
+        <div class="pane-section">
+          <div class="section-header">
+            <div class="section-title">Inputs</div>
+            <div id="input-options">
+              <!-- Upload vs default choices will go here -->
+            </div>
+          </div>
+          
+          <div class="section-body" id="input-section-body">
+            <!-- Dynamic input controls (uploads or textareas) -->
+          </div>
+        </div>
+
+        <!-- Right half: Outputs -->
+        <div class="pane-section">
+          <div class="section-header">
+            <div class="section-title">Outputs</div>
+            <div class="action-row" id="output-actions">
+              <!-- Edit/Approve actions -->
+            </div>
+          </div>
+          
+          <div class="section-body" id="output-section-body">
+            <div class="output-display" id="output-display-area">
+              Select a pipeline step and run the agent to see generated outputs...
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/index.js"></script>
+</body>
+</html>

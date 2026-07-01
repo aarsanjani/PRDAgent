@@ -1,0 +1,15 @@
+Transcript of Antigravity 2.0 Kickoff Sync:
+Date: 2026-07-01
+Attendees: Product Manager (Sarah), Principal Architect (Dave), Tech Lead (Elena)
+
+Sarah: Welcome team. Today we are aligning on the architecture and product decomposition for Antigravity 2.0. The goal of this release is to overcome the limitations of the monolithic 1.0 architecture. 
+Dave: Yes, in 1.0, we had severe issues with state drift. Because everything was in a single context window without boundaries, the agents would lose track of constraints over time.
+Elena: Right, and we also lacked telemetry boundaries. We couldn't measure agent execution velocity, which meant if an agent was stuck in a loop, it would just burn tokens indefinitely. We need an automated fallback system.
+Sarah: Understood. For Antigravity 2.0, the core pillars are:
+1. Sequential multi-agent pipeline governed by a state control harness. Each agent has a single responsibility: Ingestion, PRD, Technical Requirements, User Stories, UI Wireframes, and System Prompt Compilation.
+2. The harness must inspect the output schema of each step before promoting to the next step (zero drifting lineage).
+3. Telemetry boundaries that monitor execution. If velocity drops to zero or an anomaly is detected, the harness triggers a safe recovery fallback routine.
+Dave: Excellent. From an ingestion standpoint, we must process transcripts, documents, and architecture diagrams. The output of the ingestion agent must be a unified domain semantic model.
+Elena: The wireframe agent needs to output component layout grids in structured markdown or declarative structures, which the prompt compiler will ingest.
+Dave: And the prompt compiler must compile all of these upstream documents into a single, high-density system prompt for the operational agent.
+Sarah: Great. Let's get this system built in ADK.

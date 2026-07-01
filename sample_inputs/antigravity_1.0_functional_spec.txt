@@ -1,0 +1,11 @@
+Antigravity 1.0 Functional Specification (Legacy)
+Version: 1.0.4
+
+Overview:
+Antigravity 1.0 was built as a single agent system designed to automate software engineering workflows. It handled tasks by consuming a workspace folder, executing shell commands, and modifying code using basic search-and-replace prompts.
+
+Core Limitations:
+1. Context Drift: As agent execution steps grew beyond 10-15 steps, the agent consistently forgot safety parameters, resulting in unauthorized command execution.
+2. No State Validation: Outputs from one task were fed directly into subsequent steps without intermediate schema checking. If a code change introduced a syntax error, subsequent steps failed cascadingly.
+3. Lack of Telemetry: No metrics were collected regarding token consumption, step execution speed, or state transition accuracy.
+4. Mono-modality: Only supported text-based files, and could not interpret visual workspace assets such as system architectures or wireframes.
