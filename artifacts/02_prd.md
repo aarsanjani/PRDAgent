@@ -1,254 +1,259 @@
 # Product Requirement Document (PRD): Antigravity 2.0
 
-| Document Name        | Antigravity 2.0 PRD                             |
-| :------------------- | :---------------------------------------------- |
-| **Version**          | 1.0                                             |
-| **Date**             | October 26, 2023                                |
-| **Author**           | PRD_Agent (Lead Product Architect)              |
-| **Product Manager**  | [To be assigned]                                |
-| **Engineering Lead** | [To be assigned]                                |
-| **Status**           | Draft                                           |
+**Product Name:** Antigravity 2.0
+**Document Version:** 1.0 (Initial Draft)
+**Author:** PRD_Agent (Lead Product Architect)
+**Date:** 2023-10-27
 
 ---
 
-## 1. Executive Summary
+## 1. Introduction
 
-Antigravity 2.0 is a next-generation automation system designed to revolutionize software engineering workflows. Building upon the lessons learned from its monolithic predecessor, Antigravity 1.0, this iteration introduces a robust, multi-agent pipeline orchestrated by a sophisticated State Control Harness. The primary objective is to process diverse multi-modal inputs, manage system state with unprecedented integrity, and generate high-density system prompts or deployable code, all while providing comprehensive telemetry and resilient error recovery. This document outlines the vision, scope, features, and requirements for Antigravity 2.0.
+### 1.1 Executive Summary
 
-## 2. Product Vision
+Antigravity 2.0 is the next-generation automated software engineering workflow system, designed to radically improve upon the limitations of its monolithic 1.0 predecessor. This system introduces a robust, multi-agent pipeline orchestrated by a sophisticated State Control Harness, ensuring output integrity, comprehensive state management, and detailed telemetry. Its primary objective is to automate the generation of high-density system prompts and code from diverse input formats, streamlining the initial phases of the software development lifecycle.
 
-To enable seamless, automated software engineering workflows by intelligently transforming diverse, multi-modal input specifications into high-quality, high-density system prompts or executable code, minimizing human intervention and maximizing output integrity and developer velocity.
+### 1.2 Vision
 
-## 3. Goals & Objectives
+To revolutionize software engineering by providing an intelligent, autonomous system capable of transforming raw, multi-modal project inputs into high-quality, actionable engineering artifacts and executable code, with unparalleled reliability and context fidelity.
+
+### 1.3 Goals & Objectives
 
 The primary goals for Antigravity 2.0 are to:
 
-*   **Overcome 1.0 Limitations:** Directly address and rectify the "Context Drift," "No State Validation," "Lack of Telemetry," and "Mono-modality" issues inherent in Antigravity 1.0.
-*   **Enhance State Management:** Implement a robust State Control Harness to govern the pipeline, ensuring zero drifting lineage through continuous output schema inspection.
-*   **Ensure Output Integrity:** Guarantee the reliability and correctness of intermediate and final outputs via systematic validation and control.
-*   **Enable Comprehensive Telemetry:** Provide granular monitoring of execution velocity, state transitions, and resource consumption (e.g., token usage) across the entire system.
-*   **Automate Software Engineering Workflows:** Effectively process a wide range of inputs (e.g., documents, diagrams, chat logs) to generate structured software artifacts (PRDs, requirements, user stories, wireframes) leading to system prompts or code.
-*   **Improve Resilience:** Implement an Error Recovery Routine to handle execution failures and anomalies gracefully.
+*   **Overcome Antigravity 1.0 Limitations:** Specifically address context drift, lack of state validation, insufficient telemetry, and mono-modality.
+*   **Improve State Management:** Implement rigorous state control and lineage tracking throughout the pipeline.
+*   **Ensure Output Integrity:** Guarantee that intermediate and final outputs adhere to predefined schemas and maintain contextual accuracy.
+*   **Enable Comprehensive Telemetry:** Provide granular monitoring of system performance, agent execution, and anomaly detection for proactive error handling.
+*   **Automate Workflow Generation:** Efficiently process diverse inputs to produce high-density system prompts and code.
+*   **Enhance Reliability:** Introduce robust error recovery mechanisms to ensure system resilience and continuous operation.
 
-## 4. Target Users
+### 1.4 Guiding Principles
 
-The primary users of Antigravity 2.0 are:
+Antigravity 2.0 is built upon the following core principles:
 
-*   **Software Engineers:** To automate repetitive coding tasks, generate boilerplate, or scaffold new projects from high-level specifications.
-*   **Product Managers:** To rapidly transform product ideas and user feedback into structured requirements and user stories.
-*   **Technical Leads & Architects:** To define system designs and architectural specifications, generating initial system prompts or code.
-*   **QA Engineers:** To utilize structured requirements and user stories for test case generation or validation.
-*   **Business Analysts:** To convert business requirements into technical documentation and user stories.
+1.  **Sequential Multi-Agent Pipeline:** Each component agent will have a singular, well-defined responsibility, ensuring modularity and maintainability.
+2.  **State Control Harness:** A central orchestrator will govern the pipeline, strictly inspecting output schemas at each step to prevent context drift and ensure data integrity.
+3.  **Telemetry Boundaries:** Comprehensive monitoring will envelop the entire system, providing real-time insights into execution velocity, state transitions, and anomaly detection, facilitating safe recovery.
 
-## 5. Scope Boundaries
+## 2. Stakeholders
 
-### 5.1. In-Scope
+*   **Product Management:** (PRD_Agent) Define vision, roadmap, requirements, and success criteria.
+*   **Engineering Team (ADK Developers):** Design, implement, test, and maintain the Antigravity 2.0 system components and pipeline.
+*   **DevOps/SRE Team:** Establish and maintain the operational infrastructure, monitoring, logging, and incident response for the system.
+*   **Quality Assurance Team:** Ensure the correctness, reliability, and performance of the system and its generated outputs.
+*   **End-Users:** Software Engineers, Product Managers, Technical Architects, and Project Leads who will utilize the system to automate their software engineering workflows.
 
-*   **Input Processing:** Ingestion and standardization of diverse multi-modal inputs (DOCX, PDF, Email, API Endpoint data, Text Input, Chat Logs, Architecture Diagrams, Transcripts).
-*   **Workflow Orchestration:** Automated, sequential execution of specialized agents.
-*   **State Management & Validation:** Continuous inspection and validation of intermediate outputs against defined schemas.
-*   **Telemetry & Monitoring:** Collection and analysis of execution velocity, state transitions, and resource consumption data.
-*   **Error Handling & Recovery:** Detection of anomalies and execution of defined recovery strategies.
-*   **Artifact Generation:** Creation of Unified Domain Semantic Models, PRDs, Refined Detailed Requirements, Agile User Stories, and UI Wireframe Mockups.
-*   **Final Output Generation:** Compilation into High-density System Prompts, generic Prompts, or Code.
-*   **Implementation Platform:** Development within the ADK (Agents Development Kit).
+## 3. User Stories / Use Cases
 
-### 5.2. Out-of-Scope
+Antigravity 2.0 enables the following user scenarios:
 
-*   **Direct User Interface for Agent Logic Customization:** While the system orchestrates agents, direct end-user modification of individual agent's internal logic is not a primary feature.
-*   **Deployment & Runtime Environment of Generated Code:** Antigravity 2.0 generates code/prompts; its deployment, execution, and ongoing maintenance in a live environment are outside its direct responsibility.
-*   **Deep Learning Model Training & Development:** Antigravity 2.0 leverages agents (which may be LLM-based) but does not involve the development or training of new foundational AI/ML models itself.
-*   **Interactive Design Tools:** While UI wireframes are generated, Antigravity 2.0 does not provide an interactive UI/UX design environment.
-*   **Project Management & Collaboration Tools Integration:** Direct integration with external project management, version control, or collaboration platforms beyond simple input/output mechanisms.
+*   **As a Project Lead,** I want to ingest various project artifacts (e.g., design documents, meeting transcripts, emails) so that Antigravity can automatically kickstart the documentation process.
+*   **As a Product Manager,** I want a comprehensive Product Requirements Document (PRD) generated from high-level inputs so that I can quickly align stakeholders and move to detailed requirements.
+*   **As a Software Architect,** I want refined technical requirements and user stories produced from a PRD so that I can design the system efficiently.
+*   **As a UI/UX Designer,** I want basic UI wireframe mockups generated from user stories so that I can rapidly visualize and iterate on the user interface.
+*   **As a Developer,** I want a high-density system prompt or actual code generated from all accumulated project artifacts so that I can accelerate the implementation phase and ensure alignment with requirements.
+*   **As a System Operator,** I want the Antigravity pipeline to execute reliably and recover gracefully from errors, with clear telemetry, so that I can ensure continuous operation and minimal intervention.
 
-## 6. Key Features
+## 4. Features & Functionality
 
-Antigravity 2.0 is structured around several core components and a sequential multi-agent pipeline.
+### 4.1 High-Level Architecture
 
-### 6.1. High-Level Orchestration & Infrastructure
+Antigravity 2.0 employs a layered architecture consisting of a high-level orchestration and infrastructure layer that governs a sequential multi-agent pipeline. The **Multi-Modal Ingestion Gateway** serves as the entry point, standardizing diverse inputs. The **State Control Harness** acts as the central brain, orchestrating agent execution, validating intermediate outputs, and managing system state. **Telemetry Boundaries** provide ubiquitous monitoring, feeding anomaly detection to the Harness, which can then trigger the **Error Recovery Routine**. The core **Sequential Agent Pipeline** processes data iteratively, transforming it into increasingly refined software engineering artifacts.
 
-#### 6.1.1. Multi-Modal Ingestion Gateway
-*   **Description:** A robust entry point for all input data, responsible for receiving and normalizing diverse data formats into a standardized stream for the Ingestion Agent.
-*   **Inputs Supported:** DOCUMENT (DOCX, PDF), EMAIL, API ENDPOINT, TEXT INPUT, CHAT LOG.
-*   **User Benefit:** Eliminates "Mono-modality" limitation of Antigravity 1.0, enabling a broader range of starting materials for automation.
+### 4.2 Core Components - Detailed Breakdown
 
-#### 6.1.2. State Control Harness
-*   **Description:** The central orchestration component governing the entire multi-agent pipeline. It ensures sequential execution, validates intermediate outputs, and manages overall system state and lineage.
+#### 4.2.1 Multi-Modal Ingestion Gateway
+
+*   **Responsibility:** To serve as the primary intake point for all external data, standardizing diverse input formats into a consistent stream for the Ingestion Agent.
+*   **Inputs Supported:** DOCUMENT (DOCX, PDF), EMAIL, API ENDPOINT (data payload), TEXT INPUT (raw text), CHAT LOG.
+*   **Output:** A standardized input stream, typically structured JSON or similar, containing the processed raw input content.
+
+#### 4.2.2 State Control Harness
+
+*   **Responsibility:** The central orchestrator for the entire Antigravity 2.0 system. It governs the sequential multi-agent pipeline, ensures data integrity, manages state transitions, and initiates recovery processes.
 *   **Key Functions:**
-    *   **Output Schema Inspection:** Validates the output schema of each agent step before promoting data to the next agent.
-    *   **Agent Orchestration:** Manages the sequence and triggering of agents.
-    *   **Velocity Monitoring:** Receives data from Telemetry Boundaries to monitor agent execution speed.
-    *   **Anomaly Detection:** Identifies deviations from expected behavior (e.g., velocity drops, schema violations).
-    *   **Error Recovery Trigger:** Initiates the Error Recovery Routine upon detection of issues.
-*   **User Benefit:** Addresses "Context Drift" and "No State Validation" limitations, guaranteeing robust state management and output integrity.
+    *   **Agent Orchestration:** Manages the execution flow of agents, passing validated outputs from one to the next.
+    *   **Output Schema Inspection:** Crucially, inspects the output schema of each agent step. If the output does not conform to the expected schema, it will not be promoted to the next agent, preventing context drift.
+    *   **State Management:** Maintains and tracks the overall system state and lineage of artifacts throughout the pipeline.
+    *   **Velocity Monitoring:** Receives data from Telemetry Boundaries to monitor agent execution velocity.
+    *   **Anomaly Detection:** Identifies deviations in agent performance or output integrity.
+    *   **Error Recovery Trigger:** Upon detecting velocity drops, schema violations, or other anomalies, it triggers the Error Recovery Routine.
+*   **Control Flow:** Directs the flow of data, inspects all intermediate outputs for schema compliance, and triggers recovery mechanisms as needed.
 
-#### 6.1.3. Telemetry Boundaries
-*   **Description:** A pervasive monitoring system integrated across all components (Ingestion Gateway, State Control Harness, all agents). It collects critical operational data.
+#### 4.2.3 Telemetry Boundaries
+
+*   **Responsibility:** To provide comprehensive monitoring, logging, and data tracking capabilities across the entire Antigravity 2.0 system.
+*   **Scope:** Encompasses all individual agents, the Multi-Modal Ingestion Gateway, and the State Control Harness itself.
 *   **Monitored Aspects:**
-    *   Agent execution velocity (start/end times, processing duration).
-    *   State transitions and data flow checkpoints.
-    *   Resource consumption (e.g., token usage, compute).
-    *   Error rates and anomaly occurrences.
-*   **User Benefit:** Rectifies the "Lack of Telemetry" limitation, providing crucial insights into system performance, efficiency, and health. Feeds data directly to the State Control Harness for proactive issue resolution.
+    *   **Agent Execution Velocity:** Time taken for each agent to complete its task.
+    *   **State Transitions:** Record changes in system state and artifact lineage.
+    *   **Token Consumption:** Track token usage for AI-powered agents (critical for cost management and efficiency).
+    *   **Error Rates:** Log occurrences of failures or exceptions.
+    *   **Resource Utilization:** CPU, memory, network I/O for system components.
+*   **Trigger Mechanism:** Feeds aggregated and real-time monitoring data to the State Control Harness for anomaly detection and performance analysis.
 
-#### 6.1.4. Error Recovery Routine
-*   **Description:** A dedicated mechanism for handling execution failures, anomalies, or "stuck" agents. Triggered primarily by the State Control Harness.
+#### 4.2.4 Error Recovery Routine
+
+*   **Responsibility:** To handle execution failures, anomalies, or "stuck" agents gracefully, providing predefined safe fallback mechanisms.
+*   **Triggered By:** Primarily by the State Control Harness upon detection of an anomaly or non-compliance. Can also be explicitly invoked by terminal agents (e.g., System Prompt Compiler) if they encounter an unrecoverable internal error.
 *   **Actions:**
-    *   **Retry:** Attempt the failed step again, potentially with modified parameters.
-    *   **Fallback:** Revert to a previous valid state or execute an alternative path.
-    *   **Notification:** Alert relevant stakeholders about the incident.
-    *   **Safe Recovery:** Implement pre-defined procedures to restore system stability.
-*   **User Benefit:** Enhances system resilience and reliability, minimizing workflow interruptions and data loss.
+    *   **Retry:** Attempt the failed step or agent execution again with adjusted parameters.
+    *   **Fallback:** Revert to a previous valid state or generate a partial output with clear indications of incompleteness.
+    *   **Notify:** Alert human operators or relevant systems about the failure.
+    *   **Logging:** Detailed logging of the error and recovery attempt.
 
-### 6.2. Sequential Agent Pipeline
+### 4.3 Sequential Agent Pipeline - Detailed Breakdown
 
-The pipeline is governed by the State Control Harness, with sequential data flow and schema validation at each step.
+The pipeline operates sequentially, with the State Control Harness overseeing each step.
 
-#### 6.2.1. Ingestion Agent
-*   **Responsibility:** Initial processing and normalization of raw input data received from the Multi-Modal Ingestion Gateway.
-*   **Input:** Standardized stream (transcripts, documents, architecture diagrams, etc.).
-*   **Output:** Unified Domain Semantic Model.
-*   **Upstream:** Multi-Modal Ingestion Gateway
-*   **Downstream:** PRD Agent
+1.  **Ingestion Agent**
+    *   **Responsibility:** Perform initial processing, parsing, and semantic extraction from the raw input data.
+    *   **Input:** Standardized stream from the Multi-Modal Ingestion Gateway (e.g., parsed text from documents, transcribed audio, structured API payloads).
+    *   **Output:** Unified Domain Semantic Model (a structured, canonical representation of the input's meaning).
+    *   **Upstream:** Multi-Modal Ingestion Gateway
+    *   **Downstream:** PRD Agent
 
-#### 6.2.2. PRD Agent
-*   **Responsibility:** Generates a comprehensive Product Requirements Document based on the semantic model.
-*   **Input:** Unified Domain Semantic Model.
-*   **Output:** Product Requirements Document (PRD).
-*   **Upstream:** Ingestion Agent
-*   **Downstream:** Requirements Agent
+2.  **PRD Agent**
+    *   **Responsibility:** Generate a formal Product Requirements Document based on the semantic understanding of the project.
+    *   **Input:** Unified Domain Semantic Model.
+    *   **Output:** Product Requirements Document (PRD) – typically in a structured text format like Markdown or a similar declarative structure.
+    *   **Upstream:** Ingestion Agent
+    *   **Downstream:** Requirements Agent
 
-#### 6.2.3. Requirements Agent
-*   **Responsibility:** Refines the PRD into detailed, technical requirements.
-*   **Input:** Product Requirements Document (PRD).
-*   **Output:** Refined Detailed Requirements.
-*   **Upstream:** PRD Agent
-*   **Downstream:** User Stories Agent
+3.  **Requirements Agent**
+    *   **Responsibility:** Refine and expand the high-level PRD into detailed technical and functional requirements.
+    *   **Input:** Product Requirements Document (PRD).
+    *   **Output:** Refined Detailed Requirements (a structured list or document specifying technical functionalities, constraints, and dependencies).
+    *   **Upstream:** PRD Agent
+    *   **Downstream:** User Stories Agent
 
-#### 6.2.4. User Stories Agent
-*   **Responsibility:** Generates agile-compliant User Stories from the detailed technical requirements.
-*   **Input:** Refined Detailed Requirements.
-*   **Output:** Agile User Stories.
-*   **Upstream:** Requirements Agent
-*   **Downstream:** UI Wireframes Agent
+4.  **User Stories Agent**
+    *   **Responsibility:** Translate detailed requirements into actionable, agile user stories following standard formats (e.g., "As a [role], I want [goal] so that [benefit]").
+    *   **Input:** Refined Detailed Requirements.
+    *   **Output:** Agile User Stories (a collection of structured user stories).
+    *   **Upstream:** Requirements Agent
+    *   **Downstream:** UI Wireframes Agent
 
-#### 6.2.5. UI Wireframes Agent
-*   **Responsibility:** Creates UI Wireframe Mockups, including component layout grids, based on the user stories.
-*   **Input:** Agile User Stories.
-*   **Output:** UI Wireframe Mockups (structured markdown or declarative structures).
-*   **Upstream:** User Stories Agent
-*   **Downstream:** System Prompt Compiler
+5.  **UI Wireframes Agent**
+    *   **Responsibility:** Generate conceptual UI wireframe mockups, including component layouts and basic interaction flows.
+    *   **Input:** Agile User Stories.
+    *   **Output:** UI Wireframe Mockups (structured markdown, declarative UI code, or a description suitable for rendering).
+    *   **Upstream:** User Stories Agent
+    *   **Downstream:** System Prompt Compiler
 
-#### 6.2.6. System Prompt Compiler
-*   **Responsibility:** The terminal agent that compiles all upstream documents and artifacts into the final high-density system prompt or code.
-*   **Input:** UI Wireframe Mockups (structured markdown/declarative structures) and potentially all preceding agent outputs (Unified Domain Semantic Model, PRD, Refined Detailed Requirements, Agile User Stories).
-*   **Output:** High-density System Prompt / Prompt / Code.
-*   **Upstream:** UI Wireframes Agent (and implicitly, all preceding artifacts).
-*   **Downstream:** None (terminal), can trigger Error Recovery Routine.
+6.  **System Prompt Compiler**
+    *   **Responsibility:** Aggregate and synthesize all upstream documents and artifacts into a coherent, high-density system prompt, a prompt for a downstream LLM, or actual code. This is the terminal agent.
+    *   **Input:** UI Wireframe Mockups (structured markdown/declarative structures) and potentially access to all preceding agent outputs (Unified Domain Semantic Model, PRD, Refined Detailed Requirements, Agile User Stories) for comprehensive context.
+    *   **Output:** Final output generation: High-density System Prompt / Prompt / Code (e.g., Python, JavaScript snippets, declarative configuration files).
+    *   **Upstream:** UI Wireframes Agent (and implicitly, all preceding agents via their artifacts).
+    *   **Downstream:** None (terminal agent). Can trigger Error Recovery Routine for internal issues.
 
-## 7. Data Flows & Artifacts
+### 4.4 Data Flows & Artifacts
 
-### 7.1. Input Data Types
+*   **Input Data Types:** Transcripts, Documents (DOCX, PDF), Architecture Diagrams, Emails, API Endpoint data, Text Inputs, Chat Logs.
+*   **Intermediate Artifacts:**
+    *   Unified Domain Semantic Model (from Ingestion Agent)
+    *   Product Requirements Document (PRD) (from PRD Agent)
+    *   Refined Detailed Requirements (from Requirements Agent)
+    *   Agile User Stories (from User Stories Agent)
+    *   UI Wireframe Mockups (structured markdown/declarative structures) (from UI Wireframes Agent)
+*   **Final Output Artifacts:**
+    *   High-density System Prompt (optimized for LLMs)
+    *   Prompt (general purpose LLM prompt)
+    *   Code (executable code snippets or starter boilerplate)
 
-*   Transcripts
-*   Documents (DOCX, PDF)
-*   Architecture Diagrams
-*   Emails
-*   API Endpoint data
-*   Text Inputs
-*   Chat Logs
+## 5. Non-Functional Requirements
 
-### 7.2. Intermediate Artifacts
+*   **5.1 Performance:**
+    *   End-to-end workflow completion time: Target under X minutes for standard complexity inputs (TBD based on ADK and LLM performance).
+    *   Agent processing latency: Each agent should complete its task within Y seconds (TBD).
+    *   Throughput: Ability to process Z concurrent workflows (TBD).
+*   **5.2 Reliability & Availability:**
+    *   System Uptime: Target 99.9% availability for the State Control Harness and core services.
+    *   Error Recovery: Automated error detection and recovery for 95% of identified failure modes.
+    *   Output Integrity: All intermediate and final outputs must be schema-validated and contextually consistent.
+*   **5.3 Scalability:**
+    *   The system must be horizontally scalable to accommodate increasing processing loads and a growing number of concurrently running pipelines.
+    *   Agents should be designed to be stateless or have minimal state for easier scaling.
+*   **5.4 Security:**
+    *   Data Ingestion: Secure handling and storage of sensitive input data, adhering to relevant data privacy regulations (e.g., GDPR, HIPAA).
+    *   Access Control: Role-based access control (RBAC) for system operators and potential future direct users.
+    *   Data Seclusion: Ensure isolation of data between different workflow executions.
+*   **5.5 Maintainability:**
+    *   Modular design with clearly defined agent responsibilities and interfaces.
+    *   Comprehensive documentation for agents, data schemas, and the State Control Harness.
+    *   Easy integration of new agents or updates to existing ones via the ADK platform.
+*   **5.6 Observability:**
+    *   Comprehensive logging (structured logs) for all system components and agent executions.
+    *   Real-time metrics dashboards for agent velocity, token consumption, error rates, and resource utilization (via Telemetry Boundaries).
+    *   Alerting mechanisms for critical system failures or performance degradation.
+*   **5.7 Integration:**
+    *   Native integration with the ADK (Agents Development Kit) platform for agent development, deployment, and management.
 
-*   **Unified Domain Semantic Model:** Output from Ingestion Agent.
-*   **Product Requirements Document (PRD):** Output from PRD Agent.
-*   **Refined Detailed Requirements:** Output from Requirements Agent.
-*   **Agile User Stories:** Output from User Stories Agent.
-*   **UI Wireframe Mockups (structured markdown/declarative structures):** Output from UI Wireframes Agent.
+## 6. Success Metrics
 
-### 7.3. Final Output Artifacts
+The success of Antigravity 2.0 will be measured by the following Key Performance Indicators (KPIs):
 
-*   High-density System Prompt
-*   Prompt
-*   Code
+*   **Reduction in Context Drift Incidents:**
+    *   **Metric:** Number of detected schema violations or contextual inconsistencies caught by the State Control Harness per 100 pipeline executions.
+    *   **Target:** < 0.5 incidents per 100 executions (indicating effective State Control Harness).
+*   **Output Schema Validation Success Rate:**
+    *   **Metric:** Percentage of agent-generated outputs that successfully pass schema validation by the State Control Harness.
+    *   **Target:** > 99% for all intermediate artifacts.
+*   **Anomaly Detection & Recovery Rate:**
+    *   **Metric:** Percentage of pipeline anomalies (e.g., velocity drops, agent failures) successfully detected and automatically mitigated by the Error Recovery Routine.
+    *   **Target:** > 90% automatic recovery rate.
+*   **End-to-End Workflow Completion Rate:**
+    *   **Metric:** Percentage of initiated pipelines that successfully complete all agent steps and generate a final output without requiring human intervention.
+    *   **Target:** > 95%.
+*   **Time-to-Generate Final Output:**
+    *   **Metric:** Average time taken from initial input ingestion to the generation of the final System Prompt/Code.
+    *   **Target:** Reduce by X% compared to manual processes (TBD, but aims for significant acceleration).
+*   **Token Consumption Efficiency:**
+    *   **Metric:** Average token consumption per final output generated.
+    *   **Target:** Optimized to keep costs within Y budget (TBD, but aims for efficiency gains over 1.0).
+*   **Multi-Modal Input Support Coverage:**
+    *   **Metric:** Percentage of specified input formats successfully processed and standardized by the Multi-Modal Ingestion Gateway.
+    *   **Target:** 100% for all listed input types (DOCX, PDF, EMAIL, API ENDPOINT, TEXT INPUT, CHAT LOG).
+*   **User Satisfaction:**
+    *   **Metric:** Qualitative feedback from users regarding the quality, usefulness, and accuracy of generated artifacts.
+    *   **Target:** High positive sentiment and adoption rates from early pilot users.
 
-## 8. Non-Functional Requirements
+## 7. Scope Boundaries
 
-*   **Performance:**
-    *   **Processing Latency:** Each agent should process its input within an average of [X] seconds/minutes, with total pipeline execution not exceeding [Y] minutes for typical workflows.
-    *   **Throughput:** The system should be capable of processing [Z] concurrent workflows.
-*   **Reliability:**
-    *   **Uptime:** The core orchestration (State Control Harness) must maintain 99.9% uptime.
-    *   **Error Recovery:** The Error Recovery Routine should successfully resolve or flag 95% of detected anomalies without manual intervention.
-    *   **Data Integrity:** All intermediate and final artifacts must adhere to their defined schemas, with a 0% data corruption rate due to system processing errors.
-*   **Scalability:**
-    *   The system architecture must support horizontal scaling of individual agents and the Ingestion Gateway to handle increased load.
-    *   Telemetry system should scale to monitor increased agent instances and data volume.
-*   **Security:**
-    *   All input and output data must be handled securely, adhering to [organizational security standards, e.g., encryption at rest and in transit].
-    *   Access to the system and its generated artifacts must be controlled via [authentication/authorization mechanisms].
-*   **Observability:**
-    *   Telemetry data must be readily accessible via dashboards and APIs for monitoring and analysis.
-    *   Logging should be comprehensive, structured, and centralized.
-*   **Maintainability:**
-    *   Agents developed using ADK should be modular, testable, and easily updated or replaced.
-    *   The State Control Harness logic should be configurable and extensible.
-*   **Extensibility:**
-    *   The system should allow for the addition of new agents into the pipeline.
-    *   The Multi-Modal Ingestion Gateway should be extensible to support new input types.
+### 7.1 In-Scope for Antigravity 2.0 (Initial Release)
 
-## 9. Success Metrics
+*   **System Architecture:** Design, development, and deployment of the Antigravity 2.0 core components: Multi-Modal Ingestion Gateway, State Control Harness, Telemetry Boundaries, and Error Recovery Routine.
+*   **Agent Pipeline:** Implementation of all specified sequential agents: Ingestion Agent, PRD Agent, Requirements Agent, User Stories Agent, and System Prompt Compiler.
+*   **Input/Output Handling:** Support for all specified input data types and generation of all intermediate and final output artifacts.
+*   **Platform Integration:** Full integration and functionality within the ADK (Agents Development Kit) environment.
+*   **Core Functionality:** Ensuring the system's ability to automate the generation of software engineering workflows from diverse inputs to final high-density prompts/code.
 
-Antigravity 2.0's success will be measured against the following key performance indicators:
+### 7.2 Out-of-Scope for Antigravity 2.0 (Initial Release)
 
-1.  **Reduction in Context Drift:**
-    *   **Metric:** < 1% of generated intermediate artifacts (PRD, Requirements, User Stories) are flagged for inconsistencies or deviation from original intent by human review or automated checks (e.g., LLM-based consistency scoring).
-    *   **Baseline:** Antigravity 1.0 exhibited [X]% context drift.
-2.  **Output Integrity & Schema Adherence:**
-    *   **Metric:** 100% successful schema validation for all intermediate outputs (Unified Domain Semantic Model, PRD, Refined Detailed Requirements, Agile User Stories, UI Wireframe Mockups).
-    *   **Metric:** < 0.5% failure rate in downstream consumption of generated system prompts/code due to structural or formatting errors.
-3.  **Comprehensive Telemetry Availability:**
-    *   **Metric:** 100% of defined telemetry points (agent velocity, token consumption, state transitions) are collected and available in monitoring dashboards within 5 minutes of occurrence.
-    *   **Metric:** > 90% of critical anomalies (e.g., significant velocity drop, agent failure) are detected by the State Control Harness and trigger an alert within 2 minutes.
-4.  **Multi-Modality Adoption:**
-    *   **Metric:** > 80% of system invocations utilize non-text-based input types (e.g., DOCX, PDF, Architecture Diagrams, API Endpoints, Email).
-5.  **Workflow Efficiency:**
-    *   **Metric:** Average end-to-end processing time for a standard workflow (Ingestion to Final Output) is reduced by > 30% compared to equivalent manual processes or Antigravity 1.0.
-    *   **Metric:** Average token consumption per workflow optimized by > 15% through efficient agent design and prompt engineering.
-6.  **System Reliability & Recovery:**
-    *   **Metric:** The Error Recovery Routine successfully resolves > 95% of detected agent execution failures without requiring manual intervention, resulting in successful pipeline completion.
-    *   **Metric:** Mean Time To Recovery (MTTR) for critical system failures (not recoverable by the routine) is < 1 hour.
-7.  **Developer Velocity (Indirect):**
-    *   **Metric:** Survey results from target users indicate a > 25% perceived improvement in time saved on software engineering workflow tasks after using Antigravity 2.0 for 3 months.
+*   **Advanced User Interface:** A sophisticated graphical user interface for direct, fine-grained control or modification of individual agent outputs mid-pipeline. The focus is on automated, autonomous workflow.
+*   **Human-in-the-Loop Feedback Loop (Direct UI):** While error recovery is automated, specific UI for manual correction or approval of *every* intermediate artifact is out of scope. (Future consideration)
+*   **Custom Agent Development Environment:** A public-facing SDK or environment for external users to build and integrate their own custom agents (though the internal ADK is used for our agents).
+*   **Real-time Bi-directional Conversation:** Direct, real-time conversational interaction with the pipeline to refine outputs in a chat-like interface.
+*   **Automated Code Deployment:** Integration with CI/CD pipelines to automatically deploy the generated code to production environments.
+*   **Advanced AI Model Training:** The development or extensive fine-tuning of large language models or other AI models *within* Antigravity 2.0 (assumes underlying models are leveraged via ADK).
 
-## 10. Cross-Functional Pillars
+## 8. Cross-Functional Pillars
 
-Successful delivery of Antigravity 2.0 requires close collaboration across the following teams:
+*   **Product Management (PRD_Agent):** Drives the product vision, defines requirements, prioritizes features, and ensures alignment with business goals.
+*   **Engineering (ADK Development Team):** Responsible for the technical design, implementation, testing, and deployment of the entire Antigravity 2.0 system and its agents within the ADK framework.
+*   **DevOps/Site Reliability Engineering (SRE):** Manages the infrastructure, deployment pipelines, monitoring, logging, and ensures the operational reliability and scalability of Antigravity 2.0.
+*   **Quality Assurance (QA):** Develops and executes test plans, performs end-to-end testing, validates output accuracy and schema compliance, and ensures the system meets non-functional requirements.
+*   **Data Science / AI Research (Implied):** If specific improvements or optimizations to the underlying LLM models or AI components (e.g., semantic parsers) are required, this team would provide expertise and support.
 
-*   **Product Management (PRD_Agent):** Overall product strategy, feature definition, roadmap, stakeholder communication, market analysis.
-*   **Engineering (ADK Development Team):** Design, development, testing, and deployment of the State Control Harness, Multi-Modal Ingestion Gateway, Telemetry Boundaries, Error Recovery Routine, and all individual agents within the ADK.
-*   **AI/ML Research & Engineering:** Providing guidance on agent capabilities, prompt engineering best practices, and underlying model selection/integration.
-*   **Quality Assurance (QA):** Defining test cases, performing functional and non-functional testing, validating output integrity and schema adherence, stress testing.
-*   **DevOps/Site Reliability Engineering (SRE):** Infrastructure provisioning, deployment pipelines, monitoring setup, incident response, scalability, and performance optimization.
-*   **Security:** Ensuring all components adhere to security best practices, conducting security audits and penetration testing.
-*   **Technical Writing/Documentation:** Creating user guides, API documentation, and internal system documentation.
+## 9. Open Questions & Future Considerations
 
-## 11. Risks & Dependencies
-
-### 11.1. Risks
-
-*   **Agent Output Quality:** The inherent non-deterministic nature of generative AI models means agent outputs might occasionally be suboptimal, requiring robust validation and recovery.
-*   **Schema Evolution:** Maintaining strict schema validation across a rapidly evolving set of agent outputs can be challenging and might introduce brittleness.
-*   **Performance Bottlenecks:** Specific agents (e.g., Ingestion Agent for complex diagrams, System Prompt Compiler) might become performance bottlenecks.
-*   **Complexity Management:** The multi-agent, orchestrated pipeline is inherently complex, increasing the risk of integration issues and debugging difficulties.
-*   **Resource Consumption:** High token usage or computational demands by agents could lead to high operational costs.
-*   **ADK Maturity:** Reliance on the ADK implies a dependency on its stability, capabilities, and ongoing development.
-
-### 11.2. Dependencies
-
-*   **ADK Development Team:** Timely delivery of core ADK functionalities and support for agent development.
-*   **Underlying AI/LLM Models:** Availability, performance, and API stability of the large language models or other AI models powering the agents.
-*   **Schema Definition & Management:** Clear and consistent definition and versioning of input, intermediate, and output schemas.
-*   **Monitoring & Alerting Infrastructure:** Availability of robust tools for telemetry collection, storage, and visualization.
-
----
+*   **ADK Specifics:** What are the exact capabilities, limitations, and best practices of the ADK platform that will influence agent design and deployment?
+*   **Schema Definitions:** Detailed, machine-readable schema definitions for all intermediate artifacts (Unified Domain Semantic Model, PRD, etc.) need to be finalized.
+*   **Security & Compliance:** A deeper dive into data security protocols for handling diverse and potentially sensitive input data, and compliance with industry regulations.
+*   **User Feedback & Iteration:** Mechanisms for incorporating user feedback on generated outputs to improve agent performance over time.
+*   **Enhanced Error Recovery:** Exploring more sophisticated, AI-driven error recovery or self-correction mechanisms in future iterations.
+*   **Observability & Alerting Tiers:** Defining critical alerts vs. warnings and detailed runbook creation for SRE.
+*   **Expand Modalities:** Future support for additional input types (e.g., video, audio transcripts with speaker diarization, more diagramming formats).
+*   **Dynamic Agent Orchestration:** Exploring scenarios where the pipeline sequence might dynamically adapt based on input type or desired output, rather than strictly sequential.
