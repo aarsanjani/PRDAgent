@@ -14,25 +14,47 @@ os.environ["GOOGLE_CLOUD_LOCATION"] = "us-central1"
 
 async def run_agent_and_get_output(agent: LlmAgent, app_name: str, user_id: str, session_id: str, new_message: types.Content) -> str:
     """Runs an agent in a dedicated in-memory session and returns the combined response text."""
-    runner = InMemoryRunner(agent=agent, app_name=app_name)
-    await runner.session_service.create_session(
-        app_name=app_name,
-        user_id=user_id,
-        session_id=session_id
-    )
+    max_retries = 5
+    backoff = 3.0
     
-    output_text = []
-    async for event in runner.run_async(
-        user_id=user_id,
-        session_id=session_id,
-        new_message=new_message
-    ):
-        if event.content and event.content.parts:
-            for part in event.content.parts:
-                if part.text:
-                    output_text.append(part.text)
-                    
-    return "".join(output_text)
+    for attempt in range(1, max_retries + 1):
+        try:
+            current_session_id = f"{session_id}-{attempt}"
+            runner = InMemoryRunner(agent=agent, app_name=app_name)
+            await runner.session_service.create_session(
+                app_name=app_name,
+                user_id=user_id,
+                session_id=current_session_id
+            )
+            
+            output_text = []
+            async for event in runner.run_async(
+                user_id=user_id,
+                session_id=current_session_id,
+                new_message=new_message
+            ):
+                if event.content and event.content.parts:
+                    for part in event.content.parts:
+                        if part.text:
+                            output_text.append(part.text)
+                            
+            if not output_text:
+                raise RuntimeError("Model returned empty response.")
+                
+            return "".join(output_text)
+        except Exception as e:
+            err_str = str(e)
+            is_retriable = any(kw in err_str for kw in [
+                "429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE", 
+                "DECODE_PREEMPTED", "Preempted", "UNABLE_TO_RETRY", 
+                "Rate limit", "Quota", "empty response", "overloaded", "stream payload"
+            ])
+            if attempt < max_retries and is_retriable:
+                print(f"[{agent.name}] Encountered retriable error (Attempt {attempt}/{max_retries}): {err_str[:120]}... Retrying in {backoff}s...")
+                await asyncio.sleep(backoff)
+                backoff *= 2.0
+            else:
+                raise
 
 class ProductPipelineHarness:
     def __init__(self, agents_portfolio: dict):

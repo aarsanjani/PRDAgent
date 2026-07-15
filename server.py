@@ -126,32 +126,69 @@ agents = {
 
 async def run_agent_helper(agent: LlmAgent, app_name: str, new_message: types.Content) -> str:
     user_id = "web-user"
-    session_id = f"sess-{app_name}-{int(time.time())}"
+    max_retries = 5
+    backoff = 3.0
     
-    runner = InMemoryRunner(agent=agent, app_name="agents") # App name aligned to 'agents'
-    await runner.session_service.create_session(
-        app_name="agents",
-        user_id=user_id,
-        session_id=session_id
-    )
-    
-    output_text = []
-    async for event in runner.run_async(
-        user_id=user_id,
-        session_id=session_id,
-        new_message=new_message
-    ):
-        if event.content and event.content.parts:
-            for part in event.content.parts:
-                if part.text:
-                    output_text.append(part.text)
-                    
-    return "".join(output_text)
+    for attempt in range(1, max_retries + 1):
+        try:
+            session_id = f"sess-{app_name}-{int(time.time())}-{attempt}"
+            runner = InMemoryRunner(agent=agent, app_name="agents") # App name aligned to 'agents'
+            await runner.session_service.create_session(
+                app_name="agents",
+                user_id=user_id,
+                session_id=session_id
+            )
+            
+            output_text = []
+            async for event in runner.run_async(
+                user_id=user_id,
+                session_id=session_id,
+                new_message=new_message
+            ):
+                if event.content and event.content.parts:
+                    for part in event.content.parts:
+                        if part.text:
+                            output_text.append(part.text)
+                            
+            if not output_text:
+                raise RuntimeError("Model returned empty response.")
+                
+            return "".join(output_text)
+        except Exception as e:
+            err_str = str(e)
+            is_retriable = any(kw in err_str for kw in [
+                "429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE", 
+                "DECODE_PREEMPTED", "Preempted", "UNABLE_TO_RETRY", 
+                "Rate limit", "Quota", "empty response", "overloaded", "stream payload"
+            ])
+            if attempt < max_retries and is_retriable:
+                print(f"[{agent.name}] Encountered retriable error (Attempt {attempt}/{max_retries}): {err_str[:120]}... Retrying in {backoff}s...")
+                await asyncio.sleep(backoff)
+                backoff *= 2.0
+            else:
+                raise
 
 # Routes
 @app.get("/api/steps")
 def get_steps():
+    sync_state_with_files()
     return {"steps": pipeline_steps}
+
+@app.get("/api/download/{step_id}")
+def download_step(step_id: str):
+    files_map = {
+        "ingestion": "artifacts/01_synthesis.md",
+        "prd": "artifacts/02_prd.md",
+        "requirements": "artifacts/03_requirements.md",
+        "story": "artifacts/04_user_stories.md",
+        "wireframe": "artifacts/05_wireframes.md",
+        "compiler": "artifacts/06_system_prompt.md"
+    }
+    if step_id not in files_map or not os.path.exists(files_map[step_id]):
+        raise HTTPException(status_code=404, detail="Artifact file not found")
+    
+    filename = f"{step_id}_output.md"
+    return FileResponse(files_map[step_id], media_type="text/markdown", filename=filename)
 
 @app.post("/api/upload-file")
 async def upload_file(file: UploadFile, file_type: str = Form(...)):

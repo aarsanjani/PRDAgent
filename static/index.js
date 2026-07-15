@@ -476,8 +476,11 @@ function handleOutputFileUpload(inputEl) {
 // Trigger client-side markdown download for the current stage
 function downloadOutputContent() {
   const step = steps.find(s => s.id === currentStepId);
-  if (!step || !step.output) return;
-  const blob = new Blob([step.output], { type: 'text/markdown' });
+  if (!step || !step.output) {
+    window.location.href = `/api/download/${currentStepId}`;
+    return;
+  }
+  const blob = new Blob([step.output], { type: 'text/markdown;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -485,7 +488,7 @@ function downloadOutputContent() {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
 // Initialize application on load
